@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Digital · Mindtech</title>
+<meta name="description" content="Describe tu empresa y la IA te entrega un diagnóstico digital y qué hacer primero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#0F1B2D;--navy2:#1A2A40;--teal:#5FD3DA;--teal-d:#0B6E76;--bg:#F5F7FA;--card:#FFFFFF;--line:#E1E6EC;--txt:#0F1B2D;--muted:#5B6675;--ok:#1F7A3A;--warn:#B45309;--bad:#B42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 'Inter',Arial,sans-serif}
+h1,h2,h3,.h{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.logo{font:700 22px 'Space Grotesk',Arial,sans-serif;color:#fff;text-decoration:none}
+.tag{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.hero{background:var(--navy);color:#fff;padding:40px 0 72px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-1px;margin:10px 0 12px}
+.hero p{color:#C9D4DF;font-size:18px;max-width:640px;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:-44px;box-shadow:0 10px 30px rgba(15,27,45,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#33404F}
+input,select,textarea{font:400 15px 'Inter',Arial,sans-serif;color:var(--txt);border:1px solid #C9D1DA;border-radius:10px;padding:11px 12px;background:#fff;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal-d)}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+.ej{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{border:1px solid #C9D1DA;background:#fff;border-radius:999px;padding:6px 12px;font:500 13px 'Inter',Arial,sans-serif;cursor:pointer;color:var(--txt)}
+.chip:hover{border-color:var(--teal-d);color:var(--teal-d)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--teal-d);background:var(--teal-d);color:#fff;font:600 16px 'Inter',Arial,sans-serif;cursor:pointer}
+.btn:hover{background:#084F55}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-ghost{background:#fff;color:var(--teal-d)}
+.btn-ghost:hover{background:#E7F3F4}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.err{color:var(--bad);font-weight:600;margin:12px 0 0}
+#resultado{display:none;margin:28px 0 48px}
+.score{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.ring{--p:0;width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--teal-d)) calc(var(--p)*1%),#E6EBF0 0)}
+.ring div{width:110px;height:110px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font:700 36px 'Space Grotesk',Arial,sans-serif;display:block;line-height:1}
+.ring span{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin-bottom:6px}
+.reco{border:1px solid #9FD3D7;background:#F0F9FA;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.prio{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal-d)}
+.precio{font:600 20px 'Space Grotesk',Arial,sans-serif}
+.semana{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.semana:first-child{border-top:none}
+.semana b{flex:0 0 auto;font:700 13px 'Inter',Arial,sans-serif;background:var(--navy);color:#fff;border-radius:6px;padding:3px 8px}
+.ia{font-size:12px;color:var(--muted);margin-top:14px}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+footer{background:var(--navy);color:#B8C4D0;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media print{header,.hero,#formPanel,footer,.noprint{display:none!important}#resultado{display:block!important;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#">Mindtech</a><span class="tag">Diagnóstico con IA</span></div></header>
+
+<section class="hero"><div class="wrap">
+<p class="tag">Gratis · 1 minuto</p>
+<h1>¿Tu empresa está lista para lo digital?</h1>
+<p>Cuéntanos de tu negocio y nuestra inteligencia artificial te entrega un diagnóstico, tu puntaje de madurez digital y qué hacer primero.</p>
+</div></section>
+
+<main class="wrap">
+<form id="formPanel" class="panel" novalidate>
+<div class="grid">
+<label>Nombre de la empresa <input name="empresa" placeholder="Ej: Clínica Dental Sonrisa" maxlength="80"></label>
+<label>Rubro
+<select name="rubro">
+<option>Comercio / retail</option><option>Salud / clínica</option><option>Restaurante / alimentos</option><option>Servicios profesionales</option><option>Construcción / industria</option><option>Educación</option><option>Turismo / hotelería</option><option>Otro</option>
+</select></label>
+<label>Tamaño
+<select name="tamano"><option>1 a 5 personas</option><option>6 a 20 personas</option><option>21 a 50 personas</option><option>Más de 50 personas</option></select></label>
+<label>¿Tienen sitio web?
+<select name="web"><option>No</option><option>Sí, pero antiguo o desactualizado</option><option>Sí, actualizado</option></select></label>
+<label>¿Venden por internet?
+<select name="ventas"><option>No</option><option>Solo por WhatsApp o redes sociales</option><option>Sí, con tienda online</option></select></label>
+<label>¿Cómo consiguen clientes?
+<select name="clientes"><option>Boca a boca / recomendaciones</option><option>Redes sociales orgánicas</option><option>Publicidad pagada</option><option>No tenemos un canal claro</option></select></label>
+</div>
+<label style="margin-top:16px">Describe tu negocio y tu principal problema
+<span class="hint">Mientras más detalles, mejor el diagnóstico.</span>
+<textarea name="descripcion" id="desc" maxlength="1200" placeholder="Ej: Tenemos una ferretería en Ñuñoa. La gente nos pregunta precios por WhatsApp todo el día y no alcanzamos a responder..."></textarea>
+<span class="ej" aria-label="Ejemplos">
+<button type="button" class="chip" data-ej="Somos una clínica dental en Providencia. Agendamos horas por teléfono y WhatsApp y se nos pierden pacientes; además casi nadie nos encuentra en Google.">Ejemplo: clínica</button>
+<button type="button" class="chip" data-ej="Tenemos una tienda de ropa en Santiago centro. Vendemos por Instagram y WhatsApp, pero coordinar pagos y despachos a mano nos quita mucho tiempo y perdemos ventas los fines de semana.">Ejemplo: tienda de ropa</button>
+<button type="button" class="chip" data-ej="Somos una constructora pequeña. Los clientes nos llegan solo por recomendación y nuestra web es de 2015; queremos conseguir proyectos nuevos de forma constante.">Ejemplo: constructora</button>
+</span>
+</label>
+<div class="row">
+<button class="btn" id="go" type="submit">Generar diagnóstico con IA</button>
+<span class="hint">Tus datos solo se usan para generar el diagnóstico.</span>
+</div>
+<p class="err" id="err" role="alert"></p>
+</form>
+
+<section id="resultado" aria-live="polite">
+<div class="card score">
+<div class="ring" id="ring"><div><span><b id="puntaje">0</b>de 100</span></div></div>
+<div style="flex:1 1 300px">
+<p class="tag" style="color:var(--teal-d)">Diagnóstico de <span id="rEmpresa"></span></p>
+<h2 style="font-size:28px;margin:4px 0 8px">Nivel digital: <span id="nivel"></span></h2>
+<p id="resumen" style="margin:0;color:#33404F"></p>
+</div>
+</div>
+<div class="cols">
+<div class="card"><h3>Fortalezas</h3><ul id="fortalezas"></ul></div>
+<div class="card"><h3>Qué te está frenando</h3><ul id="problemas"></ul></div>
+</div>
+<h2 style="font-size:24px;margin:28px 0 12px">Servicios recomendados</h2>
+<div class="cols" id="recos" style="margin-top:0"></div>
+<div class="card" style="margin-top:16px"><h3>Tu plan para los próximos 30 días</h3><div id="plan" style="margin-top:8px"></div></div>
+<div class="row noprint">
+<a class="btn" href="https://mindtechanalytics.com" target="_blank" rel="noopener">Agendar diagnóstico gratuito ↗</a>
+<button class="btn btn-ghost" type="button" onclick="window.print()">Descargar PDF</button>
+<button class="btn btn-ghost" type="button" id="otra">Hacer otro diagnóstico</button>
+</div>
+<p class="ia" id="ia"></p>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Mindtech · Tecnología que simplifica.</span><span>Proyecto académico · Inteligencia Artificial Aplicada · INACAP</span></div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const form = $('#formPanel'), btn = $('#go'), err = $('#err');
+document.querySelectorAll('[data-ej]').forEach(b => b.onclick = () => { $('#desc').value = b.dataset.ej; $('#desc').focus(); });
+const li = (el, arr) => { el.innerHTML = ''; (arr || []).forEach(t => { const x = document.createElement('li'); x.textContent = t; el.appendChild(x); }); };
+
+form.addEventListener('submit', async e => {
+  e.preventDefault(); err.textContent = '';
+  const d = Object.fromEntries(new FormData(form).entries());
+  if ((d.descripcion || '').trim().length < 15) { err.textContent = 'Describe tu negocio con un poco más de detalle (mínimo 15 caracteres).'; $('#desc').focus(); return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> La IA está analizando tu empresa…';
+  try {
+    const r = await fetch('/api/diagnostico', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Error');
+    pintar(j, d);
+  } catch (ex) {
+    err.textContent = ex.message || 'No se pudo generar el diagnóstico. Intenta de nuevo.';
+  } finally { btn.disabled = false; btn.textContent = 'Generar diagnóstico con IA'; }
+});
+
+function pintar(j, d) {
+  $('#rEmpresa').textContent = d.empresa || 'tu empresa';
+  $('#nivel').textContent = j.nivel;
+  $('#resumen').textContent = j.resumen;
+  const ring = $('#ring'); ring.style.setProperty('--p', j.puntaje);
+  ring.style.setProperty('--c', j.puntaje < 40 ? 'var(--bad)' : j.puntaje < 70 ? 'var(--warn)' : 'var(--ok)');
+  $('#puntaje').textContent = j.puntaje;
+  li($('#fortalezas'), j.fortalezas); li($('#problemas'), j.problemas);
+  const rc = $('#recos'); rc.innerHTML = '';
+  j.recomendaciones.forEach((r, i) => {
+    const c = document.createElement('div'); c.className = 'reco';
+    c.innerHTML = '<span class="prio"></span><h3></h3><p style="margin:0;color:#33404F"></p><span class="precio"></span>';
+    c.children[0].textContent = 'Prioridad ' + (i + 1); c.children[1].textContent = r.nombre;
+    c.children[2].textContent = r.motivo; c.children[3].textContent = 'Desde ' + r.precio;
+    rc.appendChild(c);
+  });
+  const pl = $('#plan'); pl.innerHTML = '';
+  (j.plan_30_dias || []).forEach((t, i) => { const s = document.createElement('div'); s.className = 'semana'; s.innerHTML = '<b></b><span></span>'; s.children[0].textContent = 'Semana ' + (i + 1); s.children[1].textContent = t; pl.appendChild(s); });
+  $('#ia').textContent = 'Diagnóstico generado por IA (Google Gemini, modelo ' + j.modelo + '). Es una orientación inicial, no reemplaza una evaluación profesional.';
+  $('#resultado').style.display = 'block';
+  $('#resultado').scrollIntoView({ behavior: 'smooth' });
+}
+$('#otra').onclick = () => { $('#resultado').style.display = 'none'; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+</script>
+</body>
+</html>
