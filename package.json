@@ -1,7 +1,7 @@
 {
-  "name": "diagnostico-digital-mindtech",
+  "name": "auditoria-web-mindtech",
   "version": "1.0.0",
   "private": true,
-  "description": "App de diagnóstico digital para pymes con IA generativa (Gemini)",
+  "description": "Auditoría web gratuita con IA (PageSpeed + Gemini) de Mindtech",
   "engines": { "node": ">=18" }
 }

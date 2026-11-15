@@ -3,175 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnóstico Digital · Mindtech</title>
-<meta name="description" content="Describe tu empresa y la IA te entrega un diagnóstico digital y qué hacer primero.">
+<title>Auditoría web gratis con IA · Mindtech</title>
+<meta name="description" content="Pega la dirección de tu sitio y nuestra IA revisa velocidad, SEO, diseño y marketing, y te dice cómo mejorarlo. Gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--navy:#0F1B2D;--navy2:#1A2A40;--teal:#5FD3DA;--teal-d:#0B6E76;--bg:#F5F7FA;--card:#FFFFFF;--line:#E1E6EC;--txt:#0F1B2D;--muted:#5B6675;--ok:#1F7A3A;--warn:#B45309;--bad:#B42318}
+:root{--navy:#0F1B2D;--teal:#5FD3DA;--teal-d:#0B6E76;--bg:#F5F7FA;--card:#fff;--line:#E1E6EC;--txt:#0F1B2D;--muted:#5B6675;--ok:#1F7A3A;--warn:#B45309;--bad:#B42318}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 'Inter',Arial,sans-serif}
-h1,h2,h3,.h{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:var(--navy);color:#fff}
+header{background:var(--navy)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
 .logo{font:700 22px 'Space Grotesk',Arial,sans-serif;color:#fff;text-decoration:none}
 .tag{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
-.hero{background:var(--navy);color:#fff;padding:40px 0 72px}
-.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-1px;margin:10px 0 12px}
-.hero p{color:#C9D4DF;font-size:18px;max-width:640px;margin:0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:-44px;box-shadow:0 10px 30px rgba(15,27,45,.08)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.hero{background:var(--navy);color:#fff;padding:36px 0 76px}
+.hero h1{font-size:clamp(30px,5.5vw,50px);line-height:1.07;letter-spacing:-1px;margin:10px 0 12px}
+.hero p{color:#C9D4DF;font-size:18px;max-width:660px;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:-48px;box-shadow:0 10px 30px rgba(15,27,45,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#33404F}
-input,select,textarea{font:400 15px 'Inter',Arial,sans-serif;color:var(--txt);border:1px solid #C9D1DA;border-radius:10px;padding:11px 12px;background:#fff;width:100%}
-textarea{min-height:120px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal-d)}
+input[type=text],input[type=email],input[type=url],textarea{font:400 15px 'Inter',Arial,sans-serif;color:var(--txt);border:1px solid #C9D1DA;border-radius:10px;padding:11px 12px;background:#fff;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal-d)}
 .hint{font-weight:400;color:var(--muted);font-size:13px}
-.ej{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.chip{border:1px solid #C9D1DA;background:#fff;border-radius:999px;padding:6px 12px;font:500 13px 'Inter',Arial,sans-serif;cursor:pointer;color:var(--txt)}
-.chip:hover{border-color:var(--teal-d);color:var(--teal-d)}
 .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--teal-d);background:var(--teal-d);color:#fff;font:600 16px 'Inter',Arial,sans-serif;cursor:pointer}
-.btn:hover{background:#084F55}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn-ghost{background:#fff;color:var(--teal-d)}
-.btn-ghost:hover{background:#E7F3F4}
+.btn:hover{background:#084F55}.btn:disabled{opacity:.7;cursor:wait}
+.btn-ghost{background:#fff;color:var(--teal-d)}.btn-ghost:hover{background:#E7F3F4}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
 .err{color:var(--bad);font-weight:600;margin:12px 0 0}
-#resultado{display:none;margin:28px 0 48px}
-.score{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
-.ring{--p:0;width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--teal-d)) calc(var(--p)*1%),#E6EBF0 0)}
-.ring div{width:110px;height:110px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
-.ring b{font:700 36px 'Space Grotesk',Arial,sans-serif;display:block;line-height:1}
-.ring span{font-size:12px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
-ul{margin:8px 0 0;padding-left:20px}
-li{margin-bottom:6px}
-.reco{border:1px solid #9FD3D7;background:#F0F9FA;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
-.prio{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal-d)}
-.precio{font:600 20px 'Space Grotesk',Arial,sans-serif}
-.semana{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-.semana:first-child{border-top:none}
-.semana b{flex:0 0 auto;font:700 13px 'Inter',Arial,sans-serif;background:var(--navy);color:#fff;border-radius:6px;padding:3px 8px}
-.ia{font-size:12px;color:var(--muted);margin-top:14px}
-.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s 0.8s linear infinite}
+.chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13px;color:var(--muted);margin-top:14px}
+.chk input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.thumbs div{position:relative}
+.thumbs img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:none;background:var(--navy);color:#fff;cursor:pointer;line-height:1}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+#carga{display:none;text-align:center;padding:40px 20px}
+.spin{width:44px;height:44px;border:5px solid #D5E5E7;border-top-color:var(--teal-d);border-radius:50%;animation:s .9s linear infinite;margin:0 auto 14px}
+.spin-s{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
+#resultado{display:none;margin:28px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.top{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--teal-d)) calc(var(--p)*1%),#E6EBF0 0);flex:0 0 auto}
+.ring div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font:700 40px 'Space Grotesk',Arial,sans-serif;display:block;line-height:1}.ring span{font-size:12px;color:var(--muted)}
+.shot{width:200px;border-radius:10px;border:1px solid var(--line);flex:0 0 auto}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.mini small{color:var(--muted);font-weight:600;font-size:13px}
+.mini b{display:block;font:700 28px 'Space Grotesk',Arial,sans-serif}
+.bar{height:6px;border-radius:4px;background:#E6EBF0;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%}
+.vit{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.vit span{background:#EEF2F6;border-radius:8px;padding:6px 10px;font-size:13px}
+.hall{border:1px solid var(--line);border-left-width:5px;border-radius:12px;background:#fff;padding:14px 16px;margin-top:10px}
+.hall .a{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.hall p{margin:4px 0 0}.hall .fix{color:#33404F;margin-top:6px}
+.g-Alta{border-left-color:var(--bad)}.g-Alta .a{color:var(--bad)}
+.g-Media{border-left-color:var(--warn)}.g-Media .a{color:var(--warn)}
+.g-Baja{border-left-color:var(--teal-d)}.g-Baja .a{color:var(--teal-d)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+ul{margin:8px 0 0;padding-left:20px}li{margin-bottom:6px}
+.semana{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.semana:first-child{border-top:none}
+.semana b{flex:0 0 auto;font:700 13px 'Inter',Arial,sans-serif;background:var(--navy);color:#fff;border-radius:6px;padding:3px 8px}
+.aviso{background:#FFF7E6;border:1px solid #F3D9A4;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:24px;margin-top:20px}
+.cta p{color:#C9D4DF;margin:6px 0 0}
+.cta .row .btn-ghost{background:transparent;color:#fff;border-color:#5B6B80}
+.ia{font-size:12px;color:var(--muted);margin-top:14px}
 footer{background:var(--navy);color:#B8C4D0;font-size:14px;padding:22px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media print{header,.hero,#formPanel,footer,.noprint{display:none!important}#resultado{display:block!important;margin:0}}
+.embed header,.embed .hero,.embed footer{display:none}.embed .panel{margin-top:16px}
+@media print{header,.hero,#formPanel,footer,.noprint,#carga{display:none!important}#resultado{display:block!important;margin:0}body{background:#fff}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#">Mindtech</a><span class="tag">Diagnóstico con IA</span></div></header>
+<header><div class="wrap"><a class="logo" href="https://mindtechanalytics.com">Mindtech</a><span class="tag">Auditoría web con IA</span></div></header>
 
 <section class="hero"><div class="wrap">
 <p class="tag">Gratis · 1 minuto</p>
-<h1>¿Tu empresa está lista para lo digital?</h1>
-<p>Cuéntanos de tu negocio y nuestra inteligencia artificial te entrega un diagnóstico, tu puntaje de madurez digital y qué hacer primero.</p>
+<h1>¿Qué tan bien está funcionando tu sitio web?</h1>
+<p>Pega la dirección de tu página y nuestra inteligencia artificial revisa velocidad, SEO, diseño y marketing, y te explica cómo mejorarlo paso a paso.</p>
 </div></section>
 
 <main class="wrap">
-<form id="formPanel" class="panel" novalidate>
+<form id="formPanel" class="panel" novalidate autocomplete="on">
 <div class="grid">
-<label>Nombre de la empresa <input name="empresa" placeholder="Ej: Clínica Dental Sonrisa" maxlength="80"></label>
-<label>Rubro
-<select name="rubro">
-<option>Comercio / retail</option><option>Salud / clínica</option><option>Restaurante / alimentos</option><option>Servicios profesionales</option><option>Construcción / industria</option><option>Educación</option><option>Turismo / hotelería</option><option>Otro</option>
-</select></label>
-<label>Tamaño
-<select name="tamano"><option>1 a 5 personas</option><option>6 a 20 personas</option><option>21 a 50 personas</option><option>Más de 50 personas</option></select></label>
-<label>¿Tienen sitio web?
-<select name="web"><option>No</option><option>Sí, pero antiguo o desactualizado</option><option>Sí, actualizado</option></select></label>
-<label>¿Venden por internet?
-<select name="ventas"><option>No</option><option>Solo por WhatsApp o redes sociales</option><option>Sí, con tienda online</option></select></label>
-<label>¿Cómo consiguen clientes?
-<select name="clientes"><option>Boca a boca / recomendaciones</option><option>Redes sociales orgánicas</option><option>Publicidad pagada</option><option>No tenemos un canal claro</option></select></label>
+<label>Dirección de tu sitio web *
+<input type="url" id="url" name="url" placeholder="https://tuempresa.cl" inputmode="url" required><span class="hint">Solo sitios públicos: que se puedan abrir sin iniciar sesión.</span></label>
+<label>Tu correo *
+<input type="email" id="correo" name="correo" placeholder="tu@empresa.cl" autocomplete="email" required></label>
+<label>Nombre de tu empresa <span class="hint">(opcional)</span>
+<input type="text" id="empresa" name="empresa" maxlength="100" autocomplete="organization"></label>
 </div>
-<label style="margin-top:16px">Describe tu negocio y tu principal problema
-<span class="hint">Mientras más detalles, mejor el diagnóstico.</span>
-<textarea name="descripcion" id="desc" maxlength="1200" placeholder="Ej: Tenemos una ferretería en Ñuñoa. La gente nos pregunta precios por WhatsApp todo el día y no alcanzamos a responder..."></textarea>
-<span class="ej" aria-label="Ejemplos">
-<button type="button" class="chip" data-ej="Somos una clínica dental en Providencia. Agendamos horas por teléfono y WhatsApp y se nos pierden pacientes; además casi nadie nos encuentra en Google.">Ejemplo: clínica</button>
-<button type="button" class="chip" data-ej="Tenemos una tienda de ropa en Santiago centro. Vendemos por Instagram y WhatsApp, pero coordinar pagos y despachos a mano nos quita mucho tiempo y perdemos ventas los fines de semana.">Ejemplo: tienda de ropa</button>
-<button type="button" class="chip" data-ej="Somos una constructora pequeña. Los clientes nos llegan solo por recomendación y nuestra web es de 2015; queremos conseguir proyectos nuevos de forma constante.">Ejemplo: constructora</button>
-</span>
-</label>
+<label style="margin-top:16px">Cuéntanos de tu negocio o qué te preocupa <span class="hint">(opcional, ayuda a que el análisis sea más preciso)</span>
+<textarea id="notas" maxlength="1500" placeholder="Ej: Vendemos repuestos en todo Chile. Entra mucha gente pero casi nadie nos escribe."></textarea></label>
+<label style="margin-top:16px">Imágenes <span class="hint">(opcional, hasta 3: capturas de tu página, tu logo, tu competencia…)</span>
+<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple></label>
+<div class="thumbs" id="thumbs"></div>
+<div class="hp" aria-hidden="true"><label>No llenar <input type="text" id="web_confirm" tabindex="-1" autocomplete="off"></label></div>
+<label class="chk"><input type="checkbox" id="ok"> <span>Acepto que Mindtech use mi correo para enviarme información y que lo que ingrese se procese con inteligencia artificial (Google Gemini) para generar la auditoría.</span></label>
 <div class="row">
-<button class="btn" id="go" type="submit">Generar diagnóstico con IA</button>
-<span class="hint">Tus datos solo se usan para generar el diagnóstico.</span>
+<button class="btn" id="go" type="submit">Auditar mi sitio gratis</button>
+<span class="hint">Toma entre 20 y 40 segundos. Máximo 2 auditorías por día.</span>
 </div>
 <p class="err" id="err" role="alert"></p>
 </form>
 
+<section id="carga" aria-live="polite"><div class="spin"></div><h2 style="font-size:22px">Auditando tu sitio…</h2><p class="hint" id="paso" style="font-size:15px">Midiendo la velocidad</p></section>
+
 <section id="resultado" aria-live="polite">
-<div class="card score">
-<div class="ring" id="ring"><div><span><b id="puntaje">0</b>de 100</span></div></div>
-<div style="flex:1 1 300px">
-<p class="tag" style="color:var(--teal-d)">Diagnóstico de <span id="rEmpresa"></span></p>
-<h2 style="font-size:28px;margin:4px 0 8px">Nivel digital: <span id="nivel"></span></h2>
+<div class="card top">
+<div class="ring" id="ring"><div><span><b id="general">0</b>de 100</span></div></div>
+<div style="flex:1 1 280px">
+<p class="tag" style="color:var(--teal-d)">Resultado de <span id="rSitio"></span></p>
+<h2 style="font-size:28px;margin:4px 0 8px" id="rTitulo">Puntaje general</h2>
 <p id="resumen" style="margin:0;color:#33404F"></p>
+<p id="rubro" class="hint" style="margin:8px 0 0"></p>
 </div>
+<img id="captura" class="shot" alt="Captura de tu sitio" style="display:none">
 </div>
+<div class="aviso" id="avisos" style="display:none"></div>
+<div class="minis" id="minis"></div>
+<div class="vit" id="vit"></div>
+
+<h2 style="font-size:24px;margin:28px 0 4px">Qué encontramos y cómo arreglarlo</h2>
+<div id="hallazgos"></div>
+
 <div class="cols">
-<div class="card"><h3>Fortalezas</h3><ul id="fortalezas"></ul></div>
-<div class="card"><h3>Qué te está frenando</h3><ul id="problemas"></ul></div>
+<div class="card"><h3>Lo que ya haces bien</h3><ul id="fort"></ul></div>
+<div class="card"><h3>Mejoras rápidas (menos de 1 día)</h3><ul id="rapidas"></ul></div>
 </div>
-<h2 style="font-size:24px;margin:28px 0 12px">Servicios recomendados</h2>
-<div class="cols" id="recos" style="margin-top:0"></div>
-<div class="card" style="margin-top:16px"><h3>Tu plan para los próximos 30 días</h3><div id="plan" style="margin-top:8px"></div></div>
+<div class="card" style="margin-top:16px" id="planBox"><h3>Tu plan para los próximos 30 días</h3><div id="plan" style="margin-top:8px"></div></div>
+
+<div class="cta" id="cta">
+<h2 style="font-size:24px">¿Quieres que lo arreglemos por ti?</h2>
+<p id="ctaTxt">En Mindtech podemos implementar estas mejoras. Respondemos en menos de 5 minutos.</p>
 <div class="row noprint">
-<a class="btn" href="https://mindtechanalytics.com" target="_blank" rel="noopener">Agendar diagnóstico gratuito ↗</a>
+<a class="btn" style="background:var(--teal);border-color:var(--teal);color:var(--navy)" href="https://mindtechanalytics.com" target="_blank" rel="noopener">Hablar con Mindtech ↗</a>
 <button class="btn btn-ghost" type="button" onclick="window.print()">Descargar PDF</button>
-<button class="btn btn-ghost" type="button" id="otra">Hacer otro diagnóstico</button>
+<button class="btn btn-ghost" type="button" id="otra">Auditar otro sitio</button>
+</div>
 </div>
 <p class="ia" id="ia"></p>
 </section>
 </main>
 
-<footer><div class="wrap"><span>Mindtech · Tecnología que simplifica.</span><span>Proyecto académico · Inteligencia Artificial Aplicada · INACAP</span></div></footer>
+<footer><div class="wrap"><span>Mindtech · Tecnología que simplifica.</span><span>Auditoría generada con IA: es una orientación inicial, no reemplaza una revisión profesional.</span></div></footer>
 
 <script>
 const $ = s => document.querySelector(s);
+if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embed');
 const form = $('#formPanel'), btn = $('#go'), err = $('#err');
-document.querySelectorAll('[data-ej]').forEach(b => b.onclick = () => { $('#desc').value = b.dataset.ej; $('#desc').focus(); });
+let imagenes = [];
+const color = n => n >= 90 ? 'var(--ok)' : n >= 50 ? 'var(--warn)' : 'var(--bad)';
 const li = (el, arr) => { el.innerHTML = ''; (arr || []).forEach(t => { const x = document.createElement('li'); x.textContent = t; el.appendChild(x); }); };
+
+function reducir(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const m = 1100, e = Math.min(1, m / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * e); c.height = Math.round(img.height * e);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      ok(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => fail(new Error('No se pudo leer una de las imágenes.'));
+    img.src = u;
+  });
+}
+function pintarThumbs() {
+  const t = $('#thumbs'); t.innerHTML = '';
+  imagenes.forEach((src, i) => {
+    const d = document.createElement('div'); const im = document.createElement('img'); im.src = src; im.alt = 'Imagen ' + (i + 1);
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Quitar imagen'); b.onclick = () => { imagenes.splice(i, 1); pintarThumbs(); };
+    d.append(im, b); t.appendChild(d);
+  });
+}
+$('#files').addEventListener('change', async e => {
+  err.textContent = '';
+  try {
+    for (const f of [...e.target.files]) { if (imagenes.length >= 3) break; imagenes.push(await reducir(f)); }
+  } catch (x) { err.textContent = x.message; }
+  e.target.value = ''; pintarThumbs();
+});
+
+let timer;
+function pasos() {
+  const p = ['Midiendo la velocidad en celular…', 'Leyendo el contenido de tu página…', 'Revisando SEO y accesibilidad…', 'La IA está analizando tu marketing y tu diseño…', 'Preparando tus recomendaciones…'];
+  let i = 0; $('#paso').textContent = p[0];
+  timer = setInterval(() => { i = Math.min(i + 1, p.length - 1); $('#paso').textContent = p[i]; }, 7000);
+}
 
 form.addEventListener('submit', async e => {
   e.preventDefault(); err.textContent = '';
-  const d = Object.fromEntries(new FormData(form).entries());
-  if ((d.descripcion || '').trim().length < 15) { err.textContent = 'Describe tu negocio con un poco más de detalle (mínimo 15 caracteres).'; $('#desc').focus(); return; }
-  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> La IA está analizando tu empresa…';
+  const url = $('#url').value.trim(), correo = $('#correo').value.trim();
+  if (!url) { err.textContent = 'Escribe la dirección de tu sitio web.'; $('#url').focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { err.textContent = 'Escribe un correo válido.'; $('#correo').focus(); return; }
+  if (!$('#ok').checked) { err.textContent = 'Debes aceptar el uso de tus datos para continuar.'; return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spin-s"></span> Auditando…';
+  $('#resultado').style.display = 'none'; $('#carga').style.display = 'block'; pasos();
+  $('#carga').scrollIntoView({ behavior: 'smooth', block: 'center' });
   try {
-    const r = await fetch('/api/diagnostico', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
-    const j = await r.json();
+    const r = await fetch('/api/auditar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, correo, empresa: $('#empresa').value, notas: $('#notas').value, imagenes, web_confirm: $('#web_confirm').value }) });
+    let j; try { j = await r.json(); } catch { throw new Error(r.status === 504 ? 'La auditoría tardó demasiado. Intenta de nuevo.' : 'Error del servidor. Intenta de nuevo.'); }
     if (!r.ok) throw new Error(j.error || 'Error');
-    pintar(j, d);
-  } catch (ex) {
-    err.textContent = ex.message || 'No se pudo generar el diagnóstico. Intenta de nuevo.';
-  } finally { btn.disabled = false; btn.textContent = 'Generar diagnóstico con IA'; }
+    pintar(j);
+  } catch (ex) { err.textContent = ex.message || 'No se pudo auditar el sitio.'; }
+  finally { clearInterval(timer); $('#carga').style.display = 'none'; btn.disabled = false; btn.textContent = 'Auditar mi sitio gratis'; }
 });
 
-function pintar(j, d) {
-  $('#rEmpresa').textContent = d.empresa || 'tu empresa';
-  $('#nivel').textContent = j.nivel;
-  $('#resumen').textContent = j.resumen;
-  const ring = $('#ring'); ring.style.setProperty('--p', j.puntaje);
-  ring.style.setProperty('--c', j.puntaje < 40 ? 'var(--bad)' : j.puntaje < 70 ? 'var(--warn)' : 'var(--ok)');
-  $('#puntaje').textContent = j.puntaje;
-  li($('#fortalezas'), j.fortalezas); li($('#problemas'), j.problemas);
-  const rc = $('#recos'); rc.innerHTML = '';
-  j.recomendaciones.forEach((r, i) => {
-    const c = document.createElement('div'); c.className = 'reco';
-    c.innerHTML = '<span class="prio"></span><h3></h3><p style="margin:0;color:#33404F"></p><span class="precio"></span>';
-    c.children[0].textContent = 'Prioridad ' + (i + 1); c.children[1].textContent = r.nombre;
-    c.children[2].textContent = r.motivo; c.children[3].textContent = 'Desde ' + r.precio;
-    rc.appendChild(c);
+function pintar(j) {
+  const ia = j.ia;
+  $('#rSitio').textContent = j.sitio.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const g = j.general; const ring = $('#ring');
+  if (g == null) { ring.style.display = 'none'; } else { ring.style.display = 'grid'; ring.style.setProperty('--p', g); ring.style.setProperty('--c', color(g)); $('#general').textContent = g; }
+  $('#rTitulo').textContent = g == null ? 'Resultado de tu auditoría' : g >= 90 ? 'Tu sitio está muy bien' : g >= 70 ? 'Buen punto de partida, con mejoras claras' : g >= 50 ? 'Hay mucho por mejorar' : 'Tu sitio necesita atención urgente';
+  $('#resumen').textContent = ia ? ia.resumen : (j.html && j.html.titulo ? 'Título de tu página: ' + j.html.titulo : '');
+  $('#rubro').textContent = ia ? 'Rubro detectado: ' + ia.rubro + (ia.publico_objetivo ? ' · Público: ' + ia.publico_objetivo : '') : '';
+  const cap = $('#captura'); if (j.captura) { cap.src = j.captura; cap.style.display = 'block'; } else cap.style.display = 'none';
+  const av = [j.aviso_ia, j.aviso_ps].filter(Boolean); const a = $('#avisos'); a.style.display = av.length ? 'block' : 'none'; a.textContent = av.join(' ');
+
+  const minis = []; const P = j.puntajes || {};
+  [['Velocidad (celular)', P.velocidad], ['SEO', P.seo], ['Accesibilidad', P.accesibilidad], ['Buenas prácticas', P.buenas_practicas], ['Marketing y contenido', ia && ia.puntaje_marketing]]
+    .forEach(([n, v]) => { if (typeof v === 'number') minis.push([n, v, '/100']); });
+  if (ia && ia.atractivo_visual) minis.push(['Atractivo visual', ia.atractivo_visual.puntaje * 10, '/10', ia.atractivo_visual.puntaje]);
+  const mw = $('#minis'); mw.innerHTML = '';
+  minis.forEach(([n, v, s, raw]) => {
+    const d = document.createElement('div'); d.className = 'mini';
+    d.innerHTML = '<small></small><b></b><div class="bar"><i></i></div>';
+    d.children[0].textContent = n; d.children[1].textContent = (raw != null ? raw : v) + s; d.children[1].style.color = color(v);
+    d.querySelector('i').style.cssText = 'width:' + v + '%;background:' + color(v); mw.appendChild(d);
   });
-  const pl = $('#plan'); pl.innerHTML = '';
-  (j.plan_30_dias || []).forEach((t, i) => { const s = document.createElement('div'); s.className = 'semana'; s.innerHTML = '<b></b><span></span>'; s.children[0].textContent = 'Semana ' + (i + 1); s.children[1].textContent = t; pl.appendChild(s); });
-  $('#ia').textContent = 'Diagnóstico generado por IA (Google Gemini, modelo ' + j.modelo + '). Es una orientación inicial, no reemplaza una evaluación profesional.';
-  $('#resultado').style.display = 'block';
-  $('#resultado').scrollIntoView({ behavior: 'smooth' });
+  const vt = $('#vit'); vt.innerHTML = '';
+  const M = j.metricas || {};
+  [['Primer contenido', M.fcp], ['Carga principal', M.lcp], ['Bloqueo', M.tbt], ['Saltos de diseño', M.cls]].forEach(([n, v]) => { if (v) { const s = document.createElement('span'); s.textContent = n + ': ' + v; vt.appendChild(s); } });
+
+  const h = $('#hallazgos'); h.innerHTML = '';
+  if (ia) ia.hallazgos.forEach(x => {
+    const d = document.createElement('div'); d.className = 'hall g-' + x.gravedad;
+    d.innerHTML = '<span class="a"></span><p><b></b></p><p class="fix"></p>';
+    d.querySelector('.a').textContent = x.gravedad + ' · ' + x.area; d.querySelector('b').textContent = x.problema; d.querySelector('.fix').textContent = 'Cómo arreglarlo: ' + x.como_arreglarlo; h.appendChild(d);
+  });
+  else h.innerHTML = '<p class="hint">El análisis detallado con IA no estuvo disponible esta vez. Intenta de nuevo en unos minutos.</p>';
+  li($('#fort'), ia && ia.fortalezas); li($('#rapidas'), ia && ia.mejoras_rapidas);
+  const pl = $('#plan'); pl.innerHTML = ''; $('#planBox').style.display = ia ? 'block' : 'none';
+  (ia && ia.plan_30_dias || []).forEach((t, i) => { const s = document.createElement('div'); s.className = 'semana'; s.innerHTML = '<b></b><span></span>'; s.children[0].textContent = 'Semana ' + (i + 1); s.children[1].textContent = t; pl.appendChild(s); });
+  $('#ctaTxt').textContent = ia && ia.servicios_mindtech.length ? 'Podemos ayudarte con: ' + ia.servicios_mindtech.map(s => s.nombre + ' (' + s.motivo + ')').join(' · ') : 'En Mindtech podemos implementar estas mejoras. Respondemos en menos de 5 minutos.';
+  $('#ia').textContent = 'Mediciones: Google PageSpeed Insights (Lighthouse, móvil).' + (j.modelo ? ' Análisis: Google Gemini (' + j.modelo + ').' : '') + ' Es una orientación inicial y puede contener errores.';
+  $('#resultado').style.display = 'block'; $('#resultado').scrollIntoView({ behavior: 'smooth' });
 }
 $('#otra').onclick = () => { $('#resultado').style.display = 'none'; window.scrollTo({ top: 0, behavior: 'smooth' }); };
 </script>
