@@ -1,14 +1,17 @@
 // Función serverless (Vercel): audita un sitio web.
 // 1) Mide con PageSpeed Insights (Lighthouse)  2) Lee el HTML  3) Gemini analiza y propone mejoras.
 // Variables de entorno: GEMINI_API_KEY (obligatoria), PAGESPEED_API_KEY (recomendada),
-// GEMINI_MODEL (opcional), MAX_POR_DIA (opcional, por defecto 2), LEAD_WEBHOOK_URL (opcional).
+// GEMINI_MODEL (opcional), MAX_POR_DIA (por defecto 2), LEAD_WEBHOOK_URL (opcional),
+// SUPABASE_URL y SUPABASE_SERVICE_KEY (límite real de 2 cada 24 h), ORIGENES_PERMITIDOS (opcional).
 
 const dns = require('dns').promises;
 const net = require('net');
 
 const deps = { lookup: (h) => dns.lookup(h, { all: true }) }; // se puede reemplazar en pruebas
 const MODELOS = [process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash'].filter(Boolean);
-const MAX_POR_DIA = Number(process.env.MAX_POR_DIA || 2);
+const almacen = require('./_lib/almacen');
+const MAX_POR_DIA = almacen.MAX_POR_DIA;
+const ORIGENES = (process.env.ORIGENES_PERMITIDOS || 'https://mindtechanalytics.com,https://www.mindtechanalytics.com').split(',').map(x => x.trim()).filter(Boolean);
 
 const CATALOGO = [
   { id: 'landing', nombre: 'Landing Page Pro' },
@@ -20,18 +23,6 @@ const CATALOGO = [
   { id: 'auto', nombre: 'Automatización de procesos' },
   { id: 'mant', nombre: 'Mantención y soporte web' },
 ];
-
-// ---------- Límite por persona (básico, en memoria) ----------
-const usos = new Map();
-function limitar(ip) {
-  const hoy = new Date().toISOString().slice(0, 10);
-  const k = hoy + '|' + ip;
-  for (const key of usos.keys()) if (!key.startsWith(hoy)) usos.delete(key);
-  const n = usos.get(k) || 0;
-  if (n >= MAX_POR_DIA) return false;
-  usos.set(k, n + 1);
-  return true;
-}
 
 // ---------- Seguridad: solo sitios públicos ----------
 function ipPrivada(ip) {
@@ -226,7 +217,14 @@ async function gemini(d, html, ps, imagenes, key) {
 
 // ---------- Handler ----------
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  // Solo el propio sitio (mismo dominio) y mindtechanalytics.com pueden usar esta API desde un navegador.
+  const origen = req.headers.origin;
+  if (origen) {
+    let host = ''; try { host = new URL(origen).host; } catch {}
+    const propio = host && host === req.headers.host;
+    if (!propio && !ORIGENES.includes(origen)) return res.status(403).json({ error: 'Origen no permitido.' });
+    res.setHeader('Access-Control-Allow-Origin', origen); res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Usa POST' });
@@ -238,7 +236,13 @@ module.exports = async (req, res) => {
   const correo = String(d.correo || '').trim().slice(0, 120);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) return res.status(400).json({ error: 'Escribe un correo válido para enviarte el resultado.' });
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'x').split(',')[0].trim();
-  if (!limitar(ip)) return res.status(429).json({ error: `Llegaste al máximo de ${MAX_POR_DIA} auditorías gratis por día. Vuelve mañana o escríbenos y la hacemos contigo.` });
+  if (!d.acepta_terminos || !d.es_dueno) return res.status(400).json({ error: 'Debes aceptar el tratamiento de datos y confirmar que tienes permiso para auditar el sitio.' });
+  let url0;
+  try { url0 = normalizarUrl(d.url); await verificarPublico(url0); } catch (e) { return res.status(400).json({ error: e.message || 'La dirección del sitio no es válida.' }); }
+  let cupo;
+  try { cupo = await almacen.reservar({ ip, correo, acepta_marketing: d.acepta_marketing }); }
+  catch (e) { console.error('Límite:', e.message); return res.status(503).json({ error: 'No pudimos validar tu cupo ahora. Intenta de nuevo en unos minutos.' }); }
+  if (!cupo.ok) return res.status(429).json({ error: `Llegaste al máximo de ${MAX_POR_DIA} auditorías gratis cada 24 horas. Vuelve más tarde o escríbenos y la hacemos contigo.` });
 
   try {
     const url = normalizarUrl(d.url);
@@ -269,6 +273,8 @@ module.exports = async (req, res) => {
     }
     const nums = [ps?.puntajes.velocidad, ps?.puntajes.seo, ps?.puntajes.accesibilidad, ps?.puntajes.buenas_practicas, ia?.puntaje_marketing].filter(n => typeof n === 'number');
     const general = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : null;
+
+    await almacen.completar({ ipHash: cupo.ipHash, correo, sitio: urlFinal, puntaje: general });
 
     // Aviso de nuevo contacto (opcional): envía los datos a un webhook si está configurado
     if (process.env.LEAD_WEBHOOK_URL) {

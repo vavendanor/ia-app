@@ -103,7 +103,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple></label>
 <div class="thumbs" id="thumbs"></div>
 <div class="hp" aria-hidden="true"><label>No llenar <input type="text" id="web_confirm" tabindex="-1" autocomplete="off"></label></div>
-<label class="chk"><input type="checkbox" id="ok"> <span>Acepto que Mindtech use mi correo para enviarme información y que lo que ingrese se procese con inteligencia artificial (Google Gemini) para generar la auditoría.</span></label>
+<label class="chk"><input type="checkbox" id="ok"> <span>Acepto el tratamiento de mis datos (correo y el sitio indicado) para generar y enviarme esta auditoría, que se procesa con inteligencia artificial (Google Gemini, con transferencia internacional de datos). Lee la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. *</span></label>
+<label class="chk"><input type="checkbox" id="dueno"> <span>Declaro que soy dueño/a del sitio o tengo permiso para auditarlo. *</span></label>
+<label class="chk"><input type="checkbox" id="mkt"> <span>Quiero recibir consejos y novedades de Mindtech por correo (opcional, puedo darme de baja cuando quiera).</span></label>
 <div class="row">
 <button class="btn" id="go" type="submit">Auditar mi sitio gratis</button>
 <span class="hint">Toma entre 20 y 40 segundos. Máximo 2 auditorías por día.</span>
@@ -201,13 +203,14 @@ form.addEventListener('submit', async e => {
   const url = $('#url').value.trim(), correo = $('#correo').value.trim();
   if (!url) { err.textContent = 'Escribe la dirección de tu sitio web.'; $('#url').focus(); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { err.textContent = 'Escribe un correo válido.'; $('#correo').focus(); return; }
-  if (!$('#ok').checked) { err.textContent = 'Debes aceptar el uso de tus datos para continuar.'; return; }
+  if (!$('#ok').checked) { err.textContent = 'Debes aceptar el tratamiento de tus datos para continuar.'; return; }
+  if (!$('#dueno').checked) { err.textContent = 'Confirma que tienes permiso para auditar este sitio.'; return; }
   btn.disabled = true; btn.innerHTML = '<span class="spin-s"></span> Auditando…';
   $('#resultado').style.display = 'none'; $('#carga').style.display = 'block'; pasos();
   $('#carga').scrollIntoView({ behavior: 'smooth', block: 'center' });
   try {
     const r = await fetch('/api/auditar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url, correo, empresa: $('#empresa').value, notas: $('#notas').value, imagenes, web_confirm: $('#web_confirm').value }) });
+      body: JSON.stringify({ url, correo, empresa: $('#empresa').value, notas: $('#notas').value, imagenes, web_confirm: $('#web_confirm').value, acepta_terminos: $('#ok').checked, es_dueno: $('#dueno').checked, acepta_marketing: $('#mkt').checked }) });
     let j; try { j = await r.json(); } catch { throw new Error(r.status === 504 ? 'La auditoría tardó demasiado. Intenta de nuevo.' : 'Error del servidor. Intenta de nuevo.'); }
     if (!r.ok) throw new Error(j.error || 'Error');
     pintar(j);
